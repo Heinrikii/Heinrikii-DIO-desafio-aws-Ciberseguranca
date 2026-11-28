@@ -1,0 +1,91 @@
+DESAFIO CRIATIVO - INVESTIGAÇÃO DE ACHADO DO AMAZON GUARDDUTY
+
+Você é um analista de resposta a incidentes especializado em segurança de infraestrutura AWS.
+
+O ACHADO
+
+Tipo:
+UnauthorizedAccess:EC2/SSHBruteForce
+
+Recurso Afetado:
+Instância Amazon EC2 Linux acessível via Internet.
+
+Severidade:
+8.0 (High)
+
+Quando:
+26/11/2026 entre 02:15 e 03:45 (UTC-3)
+
+Descrição do GuardDuty:
+O serviço identificou elevado volume de tentativas de autenticação SSH provenientes de endereço IP externo, indicando atividade compatível com ataques automatizados de força bruta contra acesso administrativo.
+
+QUEM VAI LER A RESPOSTA
+
+Equipe de Segurança da Informação e Administradores Linux responsáveis pela carga de trabalho.
+
+OBJETIVO DA ANÁLISE
+
+Verificar a existência de comprometimento da instância e estabelecer a necessidade de medidas imediatas de contenção.
+
+CONTEXTO DO AMBIENTE
+
+- A instância hospeda um ambiente de homologação utilizado para validação de aplicações internas.
+- O acesso administrativo é realizado exclusivamente por SSH.
+- AWS CloudTrail encontra-se habilitado para auditoria das ações executadas na conta.
+- VPC Flow Logs estão ativos para monitoramento do tráfego de rede.
+- Amazon GuardDuty está habilitado para detecção de ameaças.
+- O Security Group permite conexões SSH (porta 22/TCP) provenientes da Internet.
+- Ainda não foi confirmado se alguma tentativa de autenticação foi bem-sucedida ou se houve atividade suspeita após o evento.
+
+INSTRUÇÕES DE RESPOSTA
+
+Responda obrigatoriamente na seguinte estrutura:
+
+1. Interpretação Técnica do Achado
+   - Explique tecnicamente o significado do alerta.
+   - Avalie o impacto potencial para o recurso afetado.
+
+2. Cenários de Ameaça Plausíveis
+   - Liste as hipóteses da mais provável para a menos provável.
+   - Diferencie claramente fatos observados de hipóteses.
+
+3. Indicadores de Comprometimento (IoCs)
+   - Identifique os principais IoCs que devem ser investigados.
+   - Explique por que cada um deles é relevante.
+
+4. Evidências Necessárias
+   - Descreva quais evidências podem confirmar ou descartar cada hipótese.
+   - Explique o que deve ser analisado em cada evidência.
+
+5. Consultas Recomendadas
+   - Logs SSH (auth.log)
+   - Amazon VPC Flow Logs
+   - AWS CloudTrail
+   - Amazon CloudWatch Logs
+   - Eventos e detalhes do Amazon GuardDuty
+
+   Para cada fonte, informe:
+   - O que deve ser investigado.
+   - Quais indicadores podem ser encontrados.
+   - Como os dados contribuem para a análise.
+
+6. Estratégia de Contenção
+
+   Controles Imediatos e Reversíveis:
+   - Ações que reduzem a exposição sem impacto permanente.
+
+   Medidas Corretivas Permanentes:
+   - Ações voltadas para remediação definitiva e fortalecimento da postura de segurança.
+
+   Para cada ação proposta:
+   - Justifique tecnicamente a recomendação.
+   - Informe os possíveis impactos operacionais.
+
+7. Informações Pendentes para Conclusão do Incidente
+   - Liste os dados que ainda precisam ser coletados.
+   - Explique como a ausência dessas informações afeta a análise.
+
+REGRAS
+
+- Não realizar inferências sem evidências verificáveis.
+- Não assumir comprometimento da instância sem
